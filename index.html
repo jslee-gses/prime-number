@@ -1,29 +1,37 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko" class="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cypon Analytics - Prime Number Intelligence</title>
-    <meta name="description" content="Cypon Analytics 대시보드 스타일의 소수 분석 및 수론 인텔리전스 웹 애플리케이션">
+    <meta name="description" content="Cypon Analytics 대시보드 라이트 모드 스타일의 소수 분석 웹 애플리케이션">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #09090b;
-            --bg-card: #18181b;
-            --bg-card-hover: #27272a;
-            --border-color: #27272a;
-            --border-bright: #3f3f46;
-            --accent-emerald: #10b981;
-            --accent-emerald-glow: rgba(16, 185, 129, 0.2);
-            --accent-indigo: #6366f1;
-            --accent-rose: #f43f5e;
-            --accent-amber: #f59e0b;
-            --text-primary: #fafafa;
-            --text-secondary: #a1a1aa;
-            --text-muted: #71717a;
+            --bg-base: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f1f5f9;
+            --border-color: #e2e8f0;
+            --border-bright: #cbd5e1;
+            --accent-emerald: #059669;
+            --accent-emerald-bg: #ecfdf5;
+            --accent-emerald-border: #a7f3d0;
+            --accent-indigo: #4f46e5;
+            --accent-indigo-hover: #4338ca;
+            --accent-rose: #e11d48;
+            --accent-rose-bg: #ffe4e6;
+            --accent-rose-border: #fecdd3;
+            --accent-amber: #d97706;
+            --accent-amber-bg: #fffbeb;
+            --accent-amber-border: #fef08a;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+            --shadow-md: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
         }
 
         * {
@@ -42,7 +50,7 @@
             overflow-x: hidden;
         }
 
-        /* Subtle Ambient Glow Background */
+        /* Ambient Light Gradient Backdrop */
         .ambient-bg {
             position: fixed;
             top: 0;
@@ -52,8 +60,8 @@
             z-index: 0;
             pointer-events: none;
             background: 
-                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.06) 0%, transparent 40%);
+                radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 90% 90%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
         }
 
         .app-wrapper {
@@ -74,10 +82,11 @@
             align-items: center;
             justify-content: space-between;
             padding: 16px 24px;
-            background: rgba(24, 24, 27, 0.7);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
             border: 1px solid var(--border-color);
             border-radius: 16px;
+            box-shadow: var(--shadow-sm);
         }
 
         .brand {
@@ -89,7 +98,7 @@
         .brand-logo {
             width: 36px;
             height: 36px;
-            background: linear-gradient(135deg, #10b981 0%, #6366f1 100%);
+            background: linear-gradient(135deg, #059669 0%, #4f46e5 100%);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -97,19 +106,20 @@
             font-weight: 800;
             font-size: 1.1rem;
             color: #ffffff;
-            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
         }
 
         .brand-text {
             font-size: 1.15rem;
             font-weight: 700;
             letter-spacing: -0.3px;
+            color: var(--text-primary);
         }
 
         .brand-badge {
-            background: rgba(16, 185, 129, 0.12);
+            background: var(--accent-emerald-bg);
             color: var(--accent-emerald);
-            border: 1px solid rgba(16, 185, 129, 0.25);
+            border: 1px solid var(--accent-emerald-border);
             padding: 2px 8px;
             border-radius: 6px;
             font-size: 0.72rem;
@@ -123,6 +133,7 @@
             gap: 8px;
             font-size: 0.85rem;
             color: var(--text-secondary);
+            font-weight: 500;
         }
 
         .status-dot {
@@ -130,7 +141,7 @@
             height: 8px;
             background-color: var(--accent-emerald);
             border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-emerald);
+            box-shadow: 0 0 8px rgba(5, 150, 105, 0.5);
             animation: pulse 2s infinite;
         }
 
@@ -155,26 +166,30 @@
         .kpi-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 18px 20px;
+            border-radius: 16px;
+            padding: 20px 22px;
+            box-shadow: var(--shadow-sm);
             transition: all 0.2s ease;
         }
 
         .kpi-card:hover {
             border-color: var(--border-bright);
+            box-shadow: var(--shadow-md);
             transform: translateY(-2px);
         }
 
         .kpi-title {
-            font-size: 0.8rem;
-            font-weight: 500;
+            font-size: 0.78rem;
+            font-weight: 700;
             color: var(--text-muted);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
             margin-bottom: 8px;
         }
 
         .kpi-value {
-            font-size: 1.5rem;
-            font-weight: 700;
+            font-size: 1.6rem;
+            font-weight: 800;
             letter-spacing: -0.5px;
             color: var(--text-primary);
         }
@@ -183,7 +198,7 @@
             font-size: 0.75rem;
             color: var(--accent-emerald);
             margin-top: 4px;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         /* Main Control & Input Bar */
@@ -191,10 +206,11 @@
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 18px;
-            padding: 24px;
+            padding: 26px;
+            box-shadow: var(--shadow-md);
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 20px;
         }
 
         .panel-header {
@@ -204,14 +220,15 @@
         }
 
         .panel-title {
-            font-size: 1rem;
-            font-weight: 600;
+            font-size: 1.05rem;
+            font-weight: 700;
             color: var(--text-primary);
         }
 
         .panel-hint {
             font-size: 0.8rem;
             color: var(--text-muted);
+            font-weight: 500;
         }
 
         .input-box-group {
@@ -222,42 +239,43 @@
 
         .input-field {
             flex: 1;
-            background: #09090b;
-            border: 1px solid var(--border-color);
+            background: #f8fafc;
+            border: 1.5px solid var(--border-color);
             border-radius: 12px;
-            padding: 14px 18px;
-            font-size: 1.05rem;
-            color: #ffffff;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            color: var(--text-primary);
             font-family: 'JetBrains Mono', monospace;
             outline: none;
             transition: all 0.2s ease;
         }
 
         .input-field:focus {
+            background: #ffffff;
             border-color: var(--accent-emerald);
-            box-shadow: 0 0 0 3px var(--accent-emerald-glow);
+            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12);
         }
 
         .btn-analyze {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
             color: #ffffff;
             border: none;
             border-radius: 12px;
-            padding: 0 26px;
-            font-weight: 600;
+            padding: 0 28px;
+            font-weight: 700;
             font-size: 0.95rem;
             cursor: pointer;
             transition: all 0.2s ease;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
         .btn-analyze:hover {
-            opacity: 0.92;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.35);
         }
 
         /* Preset Chips */
@@ -269,19 +287,20 @@
         }
 
         .chips-label {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .cypon-chip {
-            background: #09090b;
+            background: #f1f5f9;
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            padding: 6px 12px;
-            font-size: 0.8rem;
+            padding: 6px 14px;
+            font-size: 0.82rem;
             font-family: 'JetBrains Mono', monospace;
             color: var(--text-secondary);
+            font-weight: 500;
             cursor: pointer;
             transition: all 0.15s ease;
         }
@@ -289,18 +308,19 @@
         .cypon-chip:hover {
             border-color: var(--border-bright);
             color: var(--text-primary);
-            background: var(--bg-card-hover);
+            background: #e2e8f0;
         }
 
         /* Error Notification Banner */
         .alert-banner {
             display: none;
-            background: rgba(245, 158, 11, 0.08);
-            border: 1px solid rgba(245, 158, 11, 0.3);
+            background: var(--accent-amber-bg);
+            border: 1px solid var(--accent-amber-border);
             border-radius: 12px;
             padding: 14px 18px;
-            color: #fde047;
-            font-size: 0.9rem;
+            color: var(--accent-amber);
+            font-size: 0.92rem;
+            font-weight: 600;
             align-items: center;
             gap: 10px;
             animation: fadeIn 0.3s ease;
@@ -310,7 +330,7 @@
         .analytics-grid {
             display: none;
             grid-template-columns: 1fr 1fr;
-            gap: 16px;
+            gap: 18px;
             animation: fadeIn 0.4s ease;
         }
 
@@ -323,11 +343,12 @@
         .analytics-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 24px;
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 18px;
         }
 
         .analytics-card.full-width {
@@ -347,15 +368,15 @@
         }
 
         .card-badge-title {
-            font-size: 0.75rem;
-            font-weight: 700;
+            font-size: 0.78rem;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
             color: var(--text-muted);
         }
 
         .status-badge {
-            padding: 6px 14px;
+            padding: 6px 16px;
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 700;
@@ -365,22 +386,23 @@
         }
 
         .status-badge.prime {
-            background: rgba(16, 185, 129, 0.15);
+            background: var(--accent-emerald-bg);
             color: var(--accent-emerald);
-            border: 1px solid rgba(16, 185, 129, 0.3);
+            border: 1px solid var(--accent-emerald-border);
         }
 
         .status-badge.not-prime {
-            background: rgba(244, 63, 94, 0.15);
+            background: var(--accent-rose-bg);
             color: var(--accent-rose);
-            border: 1px solid rgba(244, 63, 94, 0.3);
+            border: 1px solid var(--accent-rose-border);
         }
 
         .big-number {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             font-weight: 800;
             font-family: 'JetBrains Mono', monospace;
-            letter-spacing: -1px;
+            letter-spacing: -1.5px;
+            color: var(--text-primary);
         }
 
         .data-list {
@@ -392,9 +414,9 @@
         .data-item {
             display: flex;
             justify-content: space-between;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            font-size: 0.88rem;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
         }
 
         .data-item:last-child {
@@ -404,6 +426,7 @@
 
         .data-label {
             color: var(--text-muted);
+            font-weight: 500;
         }
 
         .data-val {
@@ -416,7 +439,7 @@
         .divisors-wrap {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 8px;
             margin-top: 8px;
             max-height: 140px;
             overflow-y: auto;
@@ -424,34 +447,39 @@
         }
 
         .divisor-tag {
-            background: #09090b;
+            background: #f1f5f9;
             border: 1px solid var(--border-color);
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.82rem;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
             font-family: 'JetBrains Mono', monospace;
-            color: var(--text-secondary);
+            font-weight: 600;
+            color: var(--text-primary);
         }
 
         /* History Table */
         .history-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
         }
 
         .history-table th {
             text-align: left;
-            padding: 10px;
+            padding: 12px 14px;
             color: var(--text-muted);
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
             border-bottom: 1px solid var(--border-color);
+            background: #f8fafc;
         }
 
         .history-table td {
-            padding: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 12px 14px;
+            border-bottom: 1px solid #f1f5f9;
             font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
         }
 
         @keyframes fadeIn {
@@ -462,8 +490,9 @@
         .footer {
             text-align: center;
             margin-top: 30px;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
+            font-weight: 500;
         }
     </style>
 </head>
@@ -629,7 +658,7 @@
         </main>
 
         <footer class="footer">
-            Cypon Analytics Dashboard Style · Python & Smart Urban Data Science
+            Cypon Analytics Light Dashboard Style · Python & Smart Urban Data Science
         </footer>
     </div>
 
@@ -794,7 +823,7 @@
                     const tr = document.createElement('tr');
                     tr.innerHTML = `
                         <td>${item.id}</td>
-                        <td style="color: var(--accent-emerald);">${item.val}</td>
+                        <td style="color: var(--accent-emerald); font-weight: 700;">${item.val}</td>
                         <td>${item.res}</td>
                         <td>${item.divCount}개</td>
                     `;
