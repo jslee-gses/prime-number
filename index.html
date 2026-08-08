@@ -1,750 +1,445 @@
 <!DOCTYPE html>
-<html lang="ko" class="light">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cypon Analytics - Prime Number Intelligence</title>
-    <meta name="description" content="Cypon Analytics 대시보드 라이트 모드 스타일의 소수 분석 웹 애플리케이션">
+    <title>소수 판별기 (Prime Checker)</title>
+    <meta name="description" content="심플하고 직관적인 소수 판별기 스마트 웹 애플리케이션">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #f8fafc;
-            --bg-card: #ffffff;
-            --bg-card-hover: #f1f5f9;
-            --border-color: #e2e8f0;
-            --border-bright: #cbd5e1;
-            --accent-emerald: #059669;
-            --accent-emerald-bg: #ecfdf5;
-            --accent-emerald-border: #a7f3d0;
-            --accent-indigo: #4f46e5;
-            --accent-indigo-hover: #4338ca;
-            --accent-rose: #e11d48;
-            --accent-rose-bg: #ffe4e6;
-            --accent-rose-border: #fecdd3;
-            --accent-amber: #d97706;
-            --accent-amber-bg: #fffbeb;
-            --accent-amber-border: #fef08a;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
+            --cobalt-primary: #2563eb;
+            --cobalt-hover: #1d4ed8;
+            --cobalt-light: #eff6ff;
+            --cobalt-border: #bfdbfe;
+            --cobalt-glow: rgba(37, 99, 235, 0.15);
+            
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            
+            --text-title: #0f172a;
+            --text-body: #334155;
             --text-muted: #64748b;
-            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-            --shadow-md: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+            
+            --border-light: #e2e8f0;
+            
+            --danger-color: #ef4444;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+            
+            --amber-color: #d97706;
+            --amber-bg: #fffbeb;
+            --amber-border: #fef08a;
+
+            --radius-main: 20px;
+            --radius-inner: 12px;
+
+            --shadow-subtle: 0 10px 30px -5px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
         }
 
         body {
-            background-color: var(--bg-base);
-            color: var(--text-primary);
+            background-color: var(--bg-page);
+            color: var(--text-body);
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-        }
-
-        /* Ambient Light Gradient Backdrop */
-        .ambient-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 0;
-            pointer-events: none;
-            background: 
-                radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.06) 0%, transparent 45%),
-                radial-gradient(circle at 90% 90%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
-        }
-
-        .app-wrapper {
-            position: relative;
-            z-index: 1;
-            max-width: 1120px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 24px 20px 60px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        /* Top Navbar */
-        .navbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 24px;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand-logo {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, #059669 0%, #4f46e5 100%);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            font-weight: 800;
-            font-size: 1.1rem;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
-        }
-
-        .brand-text {
-            font-size: 1.15rem;
-            font-weight: 700;
-            letter-spacing: -0.3px;
-            color: var(--text-primary);
-        }
-
-        .brand-badge {
-            background: var(--accent-emerald-bg);
-            color: var(--accent-emerald);
-            border: 1px solid var(--accent-emerald-border);
-            padding: 2px 8px;
-            border-radius: 6px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .nav-status {
-            display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            font-weight: 500;
+            padding: 24px 16px;
         }
 
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--accent-emerald);
-            border-radius: 50%;
-            box-shadow: 0 0 8px rgba(5, 150, 105, 0.5);
-            animation: pulse 2s infinite;
+        .main-container {
+            width: 100%;
+            max-width: 520px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-main);
+            padding: 40px 32px;
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            animation: fadeIn 0.4s ease-out;
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.2); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* KPI Stats Grid */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
+        /* App Title Header */
+        .app-header {
+            text-align: center;
+        }
+
+        .app-header h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-title);
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .app-header h1 span {
+            color: var(--cobalt-primary);
+        }
+
+        .app-header p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Input Control Area */
+        .input-section {
+            display: flex;
+            flex-direction: column;
             gap: 16px;
         }
 
-        @media (max-width: 768px) {
-            .kpi-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        .kpi-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 20px 22px;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.2s ease;
-        }
-
-        .kpi-card:hover {
-            border-color: var(--border-bright);
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
-        }
-
-        .kpi-title {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .kpi-value {
-            font-size: 1.6rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            color: var(--text-primary);
-        }
-
-        .kpi-subtext {
-            font-size: 0.75rem;
-            color: var(--accent-emerald);
-            margin-top: 4px;
-            font-weight: 600;
-        }
-
-        /* Main Control & Input Bar */
-        .control-panel {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 26px;
-            box-shadow: var(--shadow-md);
+        .input-wrapper {
             display: flex;
-            flex-direction: column;
-            gap: 20px;
+            gap: 10px;
         }
 
-        .panel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .panel-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .panel-hint {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .input-box-group {
-            display: flex;
-            gap: 12px;
-            position: relative;
-        }
-
-        .input-field {
+        input[type="text"] {
             flex: 1;
-            background: #f8fafc;
-            border: 1.5px solid var(--border-color);
-            border-radius: 12px;
-            padding: 14px 20px;
+            background-color: var(--bg-page);
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-inner);
+            padding: 14px 18px;
             font-size: 1.1rem;
-            color: var(--text-primary);
+            color: var(--text-title);
             font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
             outline: none;
             transition: all 0.2s ease;
         }
 
-        .input-field:focus {
-            background: #ffffff;
-            border-color: var(--accent-emerald);
-            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12);
+        input[type="text"]:focus {
+            background-color: #ffffff;
+            border-color: var(--cobalt-primary);
+            box-shadow: 0 0 0 4px var(--cobalt-glow);
         }
 
-        .btn-analyze {
-            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        .btn-submit {
+            background-color: var(--cobalt-primary);
             color: #ffffff;
             border: none;
-            border-radius: 12px;
-            padding: 0 28px;
+            border-radius: var(--radius-inner);
+            padding: 0 24px;
+            font-size: 0.98rem;
             font-weight: 700;
-            font-size: 0.95rem;
             cursor: pointer;
             transition: all 0.2s ease;
-            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
+            white-space: nowrap;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--cobalt-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* Quick Test Chips */
+        .quick-chips {
             display: flex;
             align-items: center;
             gap: 8px;
-        }
-
-        .btn-analyze:hover {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.35);
-        }
-
-        /* Preset Chips */
-        .chips-bar {
-            display: flex;
-            align-items: center;
-            gap: 10px;
             flex-wrap: wrap;
         }
 
-        .chips-label {
+        .quick-chips label {
             font-size: 0.82rem;
             color: var(--text-muted);
-            font-weight: 600;
+            font-weight: 500;
         }
 
-        .cypon-chip {
-            background: #f1f5f9;
-            border: 1px solid var(--border-color);
+        .chip {
+            background: var(--bg-page);
+            border: 1px solid var(--border-light);
             border-radius: 8px;
-            padding: 6px 14px;
+            padding: 5px 12px;
             font-size: 0.82rem;
             font-family: 'JetBrains Mono', monospace;
-            color: var(--text-secondary);
-            font-weight: 500;
+            color: var(--text-body);
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.15s ease;
         }
 
-        .cypon-chip:hover {
-            border-color: var(--border-bright);
-            color: var(--text-primary);
-            background: #e2e8f0;
+        .chip:hover {
+            background: var(--cobalt-light);
+            border-color: var(--cobalt-border);
+            color: var(--cobalt-primary);
         }
 
-        /* Error Notification Banner */
+        /* Warning & Error Alert */
         .alert-banner {
             display: none;
-            background: var(--accent-amber-bg);
-            border: 1px solid var(--accent-amber-border);
-            border-radius: 12px;
-            padding: 14px 18px;
-            color: var(--accent-amber);
-            font-size: 0.92rem;
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            border-radius: var(--radius-inner);
+            padding: 14px 16px;
+            color: var(--amber-color);
+            font-size: 0.9rem;
             font-weight: 600;
             align-items: center;
             gap: 10px;
             animation: fadeIn 0.3s ease;
         }
 
-        /* Analytics Output Dashboard Grid */
-        .analytics-grid {
+        /* Result Section */
+        .result-section {
             display: none;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            animation: fadeIn 0.4s ease;
+            background: var(--cobalt-light);
+            border: 1px solid var(--cobalt-border);
+            border-radius: var(--radius-inner);
+            padding: 24px;
+            animation: slideUp 0.3s ease-out;
         }
 
-        @media (max-width: 868px) {
-            .analytics-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .analytics-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 26px;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .analytics-card.full-width {
-            grid-column: span 2;
-        }
-
-        @media (max-width: 868px) {
-            .analytics-card.full-width {
-                grid-column: span 1;
-            }
-        }
-
-        .card-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .card-badge-title {
-            font-size: 0.78rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            color: var(--text-muted);
-        }
-
-        .status-badge {
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .status-badge.prime {
-            background: var(--accent-emerald-bg);
-            color: var(--accent-emerald);
-            border: 1px solid var(--accent-emerald-border);
-        }
-
-        .status-badge.not-prime {
-            background: var(--accent-rose-bg);
-            color: var(--accent-rose);
-            border: 1px solid var(--accent-rose-border);
-        }
-
-        .big-number {
-            font-size: 2.8rem;
-            font-weight: 800;
-            font-family: 'JetBrains Mono', monospace;
-            letter-spacing: -1.5px;
-            color: var(--text-primary);
-        }
-
-        .data-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .data-item {
-            display: flex;
-            justify-content: space-between;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #f1f5f9;
-            font-size: 0.9rem;
-        }
-
-        .data-item:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .data-label {
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .data-val {
-            font-weight: 600;
-            color: var(--text-primary);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        /* Divisors Grid Chips */
-        .divisors-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 8px;
-            max-height: 140px;
-            overflow-y: auto;
-            padding-right: 4px;
-        }
-
-        .divisor-tag {
-            background: #f1f5f9;
-            border: 1px solid var(--border-color);
-            padding: 5px 12px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        /* History Table */
-        .history-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.88rem;
-        }
-
-        .history-table th {
-            text-align: left;
-            padding: 12px 14px;
-            color: var(--text-muted);
-            font-weight: 700;
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            border-bottom: 1px solid var(--border-color);
-            background: #f8fafc;
-        }
-
-        .history-table td {
-            padding: 12px 14px;
-            border-bottom: 1px solid #f1f5f9;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 500;
-        }
-
-        @keyframes fadeIn {
+        @keyframes slideUp {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            font-size: 0.82rem;
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--cobalt-border);
+        }
+
+        .result-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--cobalt-primary);
+        }
+
+        .result-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .result-badge.is-prime {
+            background: var(--cobalt-primary);
+            color: #ffffff;
+        }
+
+        .result-badge.not-prime {
+            background: var(--danger-bg);
+            color: var(--danger-color);
+            border: 1px solid var(--danger-border);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .info-label {
             color: var(--text-muted);
             font-weight: 500;
+        }
+
+        .info-val {
+            font-weight: 600;
+            color: var(--text-title);
+        }
+
+        /* Divisors Chips Wrap */
+        .divisors-area {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--cobalt-border);
+        }
+
+        .divisors-title {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .divisors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .divisor-item {
+            background: #ffffff;
+            border: 1px solid var(--cobalt-border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--cobalt-primary);
+        }
+
+        .app-footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
         }
     </style>
 </head>
 <body>
 
-    <div class="ambient-bg"></div>
-
-    <div class="app-wrapper">
-        <!-- Cypon Navbar -->
-        <header class="navbar">
-            <div class="brand">
-                <div class="brand-logo">C</div>
-                <div class="brand-text">Cypon Analytics</div>
-                <span class="brand-badge">Prime Intelligence</span>
-            </div>
-            <div class="nav-status">
-                <span class="status-dot"></span>
-                <span>System Operational</span>
-            </div>
+    <div class="main-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>소수 판별기 <span>(Prime Checker)</span></h1>
+            <p>정수를 입력하면 소수 여부를 즉시 판단합니다.</p>
         </header>
 
-        <!-- KPI Summary Cards -->
-        <section class="kpi-grid">
-            <div class="kpi-card">
-                <div class="kpi-title">ANALYZED COUNT</div>
-                <div class="kpi-value" id="kpiCount">0</div>
-                <div class="kpi-subtext">+100% Session Activity</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title">ALGORITHM SPEED</div>
-                <div class="kpi-value">O(√N)</div>
-                <div class="kpi-subtext">Optimal Trial Division</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title">PRIME RATIO</div>
-                <div class="kpi-value" id="kpiRatio">0%</div>
-                <div class="kpi-subtext" id="kpiRatioSub">Prime Detection Rate</div>
-            </div>
-            <div class="kpi-card">
-                <div class="kpi-title">ENGINE STATUS</div>
-                <div class="kpi-value" style="color: var(--accent-emerald);">READY</div>
-                <div class="kpi-subtext">Strict Validation Active</div>
-            </div>
-        </section>
-
-        <!-- Input & Control Panel -->
-        <section class="control-panel">
-            <div class="panel-header">
-                <div class="panel-title">수론 분석기 (Number Intelligence Input)</div>
-                <div class="panel-hint">정수(Integer)만 입력 가능</div>
+        <!-- Input & Quick Action -->
+        <section class="input-section">
+            <div class="input-wrapper">
+                <input type="text" id="numInput" placeholder="정수를 입력하세요 (예: 17, 997)" autocomplete="off">
+                <button type="button" id="submitBtn" class="btn-submit">판별하기</button>
             </div>
 
-            <!-- Error Banner -->
+            <!-- Warning Alert -->
             <div id="alertBanner" class="alert-banner">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
                     <line x1="12" y1="9" x2="12" y2="13"/>
                     <line x1="12" y1="17" x2="12.01" y2="17"/>
                 </svg>
-                <span id="alertMsg">정수만 입력할 수 있습니다. (실수나 문자는 입력 불가)</span>
+                <span id="alertText">정수만 입력할 수 있습니다.</span>
             </div>
 
-            <div class="input-box-group">
-                <input type="text" id="cyponInput" class="input-field" placeholder="분석할 정수 입력 (예: 17, 29, 997)" autocomplete="off">
-                <button type="button" id="cyponBtn" class="btn-analyze">
-                    <span>분석 실행</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="chips-bar">
-                <span class="chips-label">빠른 테스트 샘플:</span>
-                <span class="cypon-chip" data-val="17">17 (소수)</span>
-                <span class="cypon-chip" data-val="997">997 (소수)</span>
-                <span class="cypon-chip" data-val="100">100 (합성수)</span>
-                <span class="cypon-chip" data-val="3.14">3.14 (실수 오류)</span>
-                <span class="cypon-chip" data-val="cypon">cypon (문자 오류)</span>
+            <!-- Quick Chips -->
+            <div class="quick-chips">
+                <label>테스트 예시:</label>
+                <span class="chip" data-val="17">17</span>
+                <span class="chip" data-val="997">997</span>
+                <span class="chip" data-val="100">100</span>
+                <span class="chip" data-val="3.14">3.14 (실수)</span>
+                <span class="chip" data-val="abc">abc (문자)</span>
             </div>
         </section>
 
-        <!-- Analytics Output Dashboard -->
-        <main id="analyticsOutput" class="analytics-grid">
-            <!-- Left Card: Primary Result -->
-            <div class="analytics-card">
-                <div class="card-header-row">
-                    <span class="card-badge-title">DETAILED AUDIT</span>
-                    <div id="statusBadge" class="status-badge prime">
-                        <span id="badgeIcon">🟢</span>
-                        <span id="badgeText">PRIME</span>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="card-badge-title" style="margin-bottom: 4px;">TARGET VALUE</div>
-                    <div id="targetNumber" class="big-number">17</div>
-                </div>
-
-                <div class="data-list">
-                    <div class="data-item">
-                        <span class="data-label">판별 상태</span>
-                        <span id="auditStatusVal" class="data-val">소수 (Prime Number)</span>
-                    </div>
-                    <div class="data-item">
-                        <span class="data-label">탐색 상한선 (√N)</span>
-                        <span id="sqrtLimitVal" class="data-val">4.12 (i ≤ 4)</span>
-                    </div>
-                    <div class="data-item">
-                        <span class="data-label">분석 이유</span>
-                        <span id="reasonDetailVal" class="data-val">1과 자신 외 약수 없음</span>
-                    </div>
-                </div>
+        <!-- Result Display -->
+        <section id="resultSection" class="result-section">
+            <div class="result-header">
+                <div id="displayNum" class="result-number">17</div>
+                <div id="resultBadge" class="result-badge is-prime">소수입니다 (Prime)</div>
             </div>
 
-            <!-- Right Card: Divisors Breakdown -->
-            <div class="analytics-card">
-                <div class="card-header-row">
-                    <span class="card-badge-title">DIVISOR BREAKDOWN</span>
-                    <span id="divisorCountBadge" class="brand-badge">2 Divisors</span>
-                </div>
-
-                <div class="data-list">
-                    <div class="data-item">
-                        <span class="data-label">최소 약수</span>
-                        <span id="minDivisorVal" class="data-val">1</span>
-                    </div>
-                    <div class="data-item">
-                        <span class="data-label">최대 약수</span>
-                        <span id="maxDivisorVal" class="data-val">17</span>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="card-badge-title" style="margin-bottom: 8px;">ALL DIVISORS LIST</div>
-                    <div id="divisorsListWrap" class="divisors-wrap">
-                        <!-- Dynamic Tags -->
-                    </div>
-                </div>
+            <div class="info-row">
+                <span class="info-label">판별 이유</span>
+                <span id="reasonVal" class="info-val">1과 자기 자신 외 약수 없음</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">탐색 범위 (√N)</span>
+                <span id="rangeVal" class="info-val">i ≤ 4</span>
             </div>
 
-            <!-- Full Width History Card -->
-            <div class="analytics-card full-width">
-                <div class="card-header-row">
-                    <span class="card-badge-title">RECENT ANALYSIS HISTORY</span>
-                    <span class="panel-hint">세션 내 분석 기록</span>
+            <div id="divisorsArea" class="divisors-area">
+                <div class="divisors-title" id="divisorsTitle">약수 목록 (2개):</div>
+                <div class="divisors-list" id="divisorsList">
+                    <!-- Divisor tags -->
                 </div>
-                <table class="history-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>입력값</th>
-                            <th>분석 결과</th>
-                            <th>약수 개수</th>
-                        </tr>
-                    </thead>
-                    <tbody id="historyTbody">
-                        <!-- Dynamic History Rows -->
-                    </tbody>
-                </table>
             </div>
-        </main>
+        </section>
 
-        <footer class="footer">
-            Cypon Analytics Light Dashboard Style · Python & Smart Urban Data Science
+        <footer class="app-footer">
+            스마트 도시 데이터 분석 · Cobalt Blue Edition
         </footer>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const input = document.getElementById('cyponInput');
-            const btn = document.getElementById('cyponBtn');
+            const input = document.getElementById('numInput');
+            const btn = document.getElementById('submitBtn');
             const alertBanner = document.getElementById('alertBanner');
-            const alertMsg = document.getElementById('alertMsg');
-            const output = document.getElementById('analyticsOutput');
+            const alertText = document.getElementById('alertText');
+            const resultSection = document.getElementById('resultSection');
 
-            // KPI Elements
-            const kpiCount = document.getElementById('kpiCount');
-            const kpiRatio = document.getElementById('kpiRatio');
+            const displayNum = document.getElementById('displayNum');
+            const resultBadge = document.getElementById('resultBadge');
+            const reasonVal = document.getElementById('reasonVal');
+            const rangeVal = document.getElementById('rangeVal');
+            const divisorsTitle = document.getElementById('divisorsTitle');
+            const divisorsList = document.getElementById('divisorsList');
 
-            // Result Elements
-            const statusBadge = document.getElementById('statusBadge');
-            const badgeIcon = document.getElementById('badgeIcon');
-            const badgeText = document.getElementById('badgeText');
-            const targetNumber = document.getElementById('targetNumber');
-            const auditStatusVal = document.getElementById('auditStatusVal');
-            const sqrtLimitVal = document.getElementById('sqrtLimitVal');
-            const reasonDetailVal = document.getElementById('reasonDetailVal');
-            const divisorCountBadge = document.getElementById('divisorCountBadge');
-            const minDivisorVal = document.getElementById('minDivisorVal');
-            const maxDivisorVal = document.getElementById('maxDivisorVal');
-            const divisorsListWrap = document.getElementById('divisorsListWrap');
-            const historyTbody = document.getElementById('historyTbody');
-
-            let sessionTotal = 0;
-            let sessionPrimes = 0;
-            let historyLog = [];
-
-            // Preset chips click
-            document.querySelectorAll('.cypon-chip').forEach(chip => {
+            // Quick chip click
+            document.querySelectorAll('.chip').forEach(chip => {
                 chip.addEventListener('click', () => {
                     input.value = chip.getAttribute('data-val');
-                    analyze();
+                    checkPrime();
                 });
             });
 
-            btn.addEventListener('click', analyze);
+            btn.addEventListener('click', checkPrime);
             input.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') analyze();
+                if (e.key === 'Enter') checkPrime();
             });
 
-            function analyze() {
+            function checkPrime() {
                 const raw = input.value.trim();
 
                 if (!raw) {
-                    showAlert("숫자를 입력해주세요.");
+                    showAlert("숫자를 입력해 주세요.");
                     return;
                 }
 
-                // Strict Integer Validation Regex
+                // Strict Integer Check Regex
                 const isInt = /^[-+]?\d+$/;
 
                 if (!isInt.test(raw)) {
                     if (!isNaN(Number(raw))) {
-                        showAlert(`⚠️ [입력 오류] '${raw}'는 실수입니다. 정수를 입력해주세요!`);
+                        showAlert(`'${raw}'는 실수입니다. 정수로 입력해 주세요!`);
                     } else {
-                        showAlert(`⚠️ [입력 오류] '${raw}'는 문자가 포함되어 있습니다. 정수를 입력해주세요!`);
+                        showAlert(`'${raw}'는 문자가 포함되어 있습니다. 정수로 입력해 주세요!`);
                     }
                     return;
                 }
 
                 const n = parseInt(raw, 10);
                 hideAlert();
-
-                // Compute Prime & Divisors
-                runPrimeCheck(n, raw);
+                evaluate(n, raw);
             }
 
             function showAlert(msg) {
-                alertMsg.textContent = msg;
+                alertText.textContent = msg;
                 alertBanner.style.display = 'flex';
-                output.style.display = 'none';
+                resultSection.style.display = 'none';
             }
 
             function hideAlert() {
                 alertBanner.style.display = 'none';
             }
 
-            function runPrimeCheck(n, rawStr) {
-                targetNumber.textContent = rawStr;
-                output.style.display = 'grid';
+            function evaluate(n, rawStr) {
+                displayNum.textContent = rawStr;
+                resultSection.style.display = 'block';
 
                 let isPrime = false;
                 let divisors = [];
@@ -752,82 +447,42 @@
 
                 if (n <= 1) {
                     isPrime = false;
-                    reason = `${n}은(는) 1 이하 정수이므로 소수가 아닙니다.`;
+                    reason = `${n}은(는) 1 이하의 정수이므로 소수가 아닙니다.`;
                     divisors = [n <= 0 ? n : 1];
                 } else {
                     const limit = Math.floor(Math.sqrt(n));
                     for (let i = 1; i <= n; i++) {
                         if (n % i === 0) divisors.push(i);
-                        if (divisors.length > 200) break; // Limit safety
+                        if (divisors.length > 200) break;
                     }
                     isPrime = (divisors.length === 2 && divisors[0] === 1 && divisors[1] === n);
 
                     if (isPrime) {
-                        reason = `1과 자기자신(${n}) 외에 나눌 수 있는 수가 없음`;
+                        reason = `1과 자기 자신(${n})으로만 나누어 떨어짐`;
                     } else {
                         const firstDiv = divisors.find(d => d !== 1 && d !== n);
-                        reason = `1과 자신 외에 약수 (${firstDiv}) 존재`;
+                        reason = `1과 자신 외에 약수(${firstDiv})가 존재함`;
                     }
                 }
 
-                // Update Stats
-                sessionTotal++;
-                if (isPrime) sessionPrimes++;
-                kpiCount.textContent = sessionTotal;
-                kpiRatio.textContent = `${Math.round((sessionPrimes / sessionTotal) * 100)}%`;
-
-                // Update Badges & UI
                 if (isPrime) {
-                    statusBadge.className = 'status-badge prime';
-                    badgeIcon.textContent = '🟢';
-                    badgeText.textContent = 'PRIME NUMBER';
-                    auditStatusVal.textContent = '소수 (Prime Number)';
+                    resultBadge.className = 'result-badge is-prime';
+                    resultBadge.textContent = '소수입니다 (Prime)';
                 } else {
-                    statusBadge.className = 'status-badge not-prime';
-                    badgeIcon.textContent = '🔴';
-                    badgeText.textContent = 'COMPOSITE';
-                    auditStatusVal.textContent = '소수가 아님 (Composite)';
+                    resultBadge.className = 'result-badge not-prime';
+                    resultBadge.textContent = '소수가 아닙니다';
                 }
 
-                const sqrtVal = n > 0 ? Math.sqrt(n).toFixed(2) : 'N/A';
-                sqrtLimitVal.textContent = n > 0 ? `${sqrtVal} (i ≤ ${Math.floor(Math.sqrt(Math.abs(n)))})` : 'N/A';
-                reasonDetailVal.textContent = reason;
+                reasonVal.textContent = reason;
+                rangeVal.textContent = n > 0 ? `i ≤ ${Math.floor(Math.sqrt(Math.abs(n)))}` : 'N/A';
 
-                divisorCountBadge.textContent = `${divisors.length} Divisors`;
-                minDivisorVal.textContent = divisors[0] || 'N/A';
-                maxDivisorVal.textContent = divisors[divisors.length - 1] || 'N/A';
-
-                // Render Divisor Tags
-                divisorsListWrap.innerHTML = '';
+                divisorsTitle.textContent = `약수 목록 (${divisors.length}개):`;
+                divisorsList.innerHTML = '';
                 divisors.forEach(d => {
                     const tag = document.createElement('span');
-                    tag.className = 'divisor-tag';
+                    tag.className = 'divisor-item';
                     tag.textContent = d;
-                    divisorsListWrap.appendChild(tag);
-                });
-
-                // History Log
-                historyLog.unshift({
-                    id: sessionTotal,
-                    val: rawStr,
-                    res: isPrime ? '소수 (Prime)' : '합성수/기타',
-                    divCount: divisors.length
-                });
-
-                renderHistory();
-            }
-
-            function renderHistory() {
-                historyTbody.innerHTML = '';
-                historyLog.slice(0, 5).forEach(item => {
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td>${item.id}</td>
-                        <td style="color: var(--accent-emerald); font-weight: 700;">${item.val}</td>
-                        <td>${item.res}</td>
-                        <td>${item.divCount}개</td>
-                    `;
-                    historyTbody.appendChild(tr);
+                    divisorsList.appendChild(tag);
                 });
             }
         });
